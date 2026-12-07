@@ -2,18 +2,30 @@
 <html lang="en">
 
 <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#1f6f3f" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)" />
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/images/icon-180.png" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
 </head>
 
 <body>
   <main class="main-content" id="maincontent">
     <div class="header">
-      <h1>ethan pedersen</h1>
       {% include navigation.html %}
       {{ content }}
     </div>
   </main>
   {% include footer.html %}
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  </script>
 </body>
 
 </html>

@@ -1,0 +1,250 @@
+---
+layout: default
+title: Running Tools
+permalink: /tools/
+---
+
+<section class="tools-page">
+  <h1>running tools</h1>
+  <p class="tools-intro">
+    Pace &amp; race split converter and a treadmill incline equivalent calculator.
+  </p>
+
+  <div class="tool-tabs" role="tablist" aria-label="Running calculators">
+    <button type="button" class="tool-tab active" role="tab" aria-selected="true" data-tab="pace">
+      Pace &amp; Race Times
+    </button>
+    <button type="button" class="tool-tab" role="tab" aria-selected="false" data-tab="treadmill">
+      Treadmill Converter
+    </button>
+  </div>
+
+  <!-- TAB 1: PACE & RACE TIMES -->
+  <div id="panel-pace" class="tool-panel active" role="tabpanel">
+    <div class="tool-card">
+      <h3>Pace &amp; Speed</h3>
+      <div class="input-grid">
+        <div class="field-group">
+          <label for="pace-mi-min">Pace (min / mi)</label>
+          <div class="compound-input">
+            <input id="pace-mi-min" type="number" min="0" max="59" inputmode="numeric" aria-label="Minutes per mile" />
+            <span class="unit-sep">:</span>
+            <input id="pace-mi-sec" type="number" min="0" max="59" inputmode="numeric" aria-label="Seconds per mile" />
+            <span class="unit-label">/ mi</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="pace-km-min">Pace (min / km)</label>
+          <div class="compound-input">
+            <input id="pace-km-min" type="number" min="0" max="59" inputmode="numeric" aria-label="Minutes per kilometer" />
+            <span class="unit-sep">:</span>
+            <input id="pace-km-sec" type="number" min="0" max="59" inputmode="numeric" aria-label="Seconds per kilometer" />
+            <span class="unit-label">/ km</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="pace-mph">Speed (mph)</label>
+          <input id="pace-mph" type="number" min="0" step="0.1" inputmode="decimal" />
+        </div>
+
+        <div class="field-group">
+          <label for="pace-kmh">Speed (km/h)</label>
+          <input id="pace-kmh" type="number" min="0" step="0.1" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="input-grid" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee;">
+        <div class="field-group">
+          <label for="race-dist-select">Or Calculate from Race Distance</label>
+          <select id="race-dist-select">
+            <option value="1.609344">1 mile</option>
+            <option value="5" selected>5K</option>
+            <option value="10">10K</option>
+            <option value="16.09344">10 mile</option>
+            <option value="21.0975">Half Marathon</option>
+            <option value="42.195">Marathon</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="race-time-h">Finish Time (H : M : S)</label>
+          <div class="compound-input">
+            <input id="race-time-h" type="number" min="0" max="99" inputmode="numeric" aria-label="Hours" />
+            <span class="unit-sep">:</span>
+            <input id="race-time-m" type="number" min="0" max="59" inputmode="numeric" aria-label="Minutes" />
+            <span class="unit-sep">:</span>
+            <input id="race-time-s" type="number" min="0" max="59" inputmode="numeric" aria-label="Seconds" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-stats">
+      <div class="stat-box">
+        <div class="stat-label">Mile Pace</div>
+        <div class="stat-value" id="stat-pace-mi">8:00 /mi</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Kilometer Pace</div>
+        <div class="stat-value" id="stat-pace-km">4:58 /km</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Speed</div>
+        <div class="stat-value" id="stat-speed-mph">7.50 mph</div>
+        <div class="stat-sub" id="stat-speed-kmh">12.07 km/h</div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h3>Resulting Times at This Pace</h3>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Distance</th>
+              <th>Metric</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="pace-splits-body"></tbody>
+        </table>
+      </div>
+
+      <div class="custom-distance-row">
+        <label for="custom-dist-val"><strong>Custom distance:</strong></label>
+        <input id="custom-dist-val" type="number" min="0" step="0.1" value="15" inputmode="decimal" />
+        <select id="custom-dist-unit" aria-label="Custom distance unit">
+          <option value="mi">mi</option>
+          <option value="km">km</option>
+        </select>
+        <span>&rarr; <strong id="custom-dist-time">—</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: TREADMILL CONVERTER -->
+  <div id="panel-treadmill" class="tool-panel" role="tabpanel">
+    <div class="tool-card">
+      <div class="mode-switch" role="group" aria-label="Conversion direction">
+        <button type="button" class="mode-btn tm-mode-btn active" data-mode="tm-to-out">
+          Treadmill &rarr; Outdoor
+        </button>
+        <button type="button" class="mode-btn tm-mode-btn" data-mode="out-to-tm">
+          Outdoor &rarr; Treadmill
+        </button>
+      </div>
+
+      <div class="input-grid">
+        <div class="field-group">
+          <label id="tm-speed-label" for="tm-speed">Treadmill Speed</label>
+          <div class="compound-input">
+            <input id="tm-speed" type="number" min="0.5" max="25" step="0.1" value="7.5" inputmode="decimal" style="width: 96px;" />
+            <select id="tm-speed-unit" aria-label="Speed unit" style="width: auto;">
+              <option value="mph" selected>mph</option>
+              <option value="kmh">km/h</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label id="tm-pace-label" for="tm-pace-min">Treadmill Pace</label>
+          <div class="compound-input">
+            <input id="tm-pace-min" type="number" min="0" max="59" inputmode="numeric" aria-label="Minutes" />
+            <span class="unit-sep">:</span>
+            <input id="tm-pace-sec" type="number" min="0" max="59" inputmode="numeric" aria-label="Seconds" />
+            <select id="tm-pace-unit" aria-label="Pace unit" style="width: auto;">
+              <option value="mi" selected>/mi</option>
+              <option value="km">/km</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label id="tm-incline-label" for="tm-incline">Treadmill Incline (%)</label>
+          <input id="tm-incline" type="number" min="-5" max="20" step="0.5" value="1.0" inputmode="decimal" />
+          <div class="quick-btns" aria-label="Quick incline presets">
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="0">0%</button>
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="1">1%</button>
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="2">2%</button>
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="3">3%</button>
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="5">5%</button>
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="8">8%</button>
+            <button type="button" class="quick-btn tm-incline-btn" data-incline="10">10%</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="tm-duration">Optional: Duration &amp; Weight</label>
+          <div class="compound-input">
+            <input id="tm-duration" type="number" min="0" step="1" value="30" inputmode="numeric" aria-label="Duration in minutes" />
+            <span class="unit-label">min</span>
+            <input id="tm-weight" type="number" min="0" step="1" value="155" inputmode="numeric" aria-label="Body weight" />
+            <select id="tm-weight-unit" aria-label="Weight unit" style="width: auto;">
+              <option value="lbs" selected>lbs</option>
+              <option value="kg">kg</option>
+            </select>
+          </div>
+          <span class="field-hint">Used for distance, elevation gain &amp; calories</span>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input id="tm-air-resistance" type="checkbox" checked />
+        <label for="tm-air-resistance">
+          <strong>Account for outdoor air resistance</strong> (recommended) — Outdoor running faces aerodynamic drag roughly equal to a ~1% treadmill incline at moderate speeds, scaling with speed&sup2;.
+        </label>
+      </div>
+    </div>
+
+    <div class="highlight-stats">
+      <div class="stat-box">
+        <div class="stat-label" id="tm-primary-label">Equivalent Outdoor Pace</div>
+        <div class="stat-value" id="tm-primary-val">—</div>
+        <div class="stat-sub" id="tm-primary-sub"></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="tm-secondary-label">Treadmill Belt Pace</div>
+        <div class="stat-value" id="tm-secondary-val">—</div>
+        <div class="stat-sub" id="tm-secondary-sub"></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Metabolic Effort</div>
+        <div class="stat-value" id="tm-stat-mets">—</div>
+        <div class="stat-sub" id="tm-stat-vo2"></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Session Totals</div>
+        <div class="stat-value" id="tm-stat-session">—</div>
+        <div class="stat-sub" id="tm-stat-session-sub"></div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h3 id="tm-table-col-header">Equivalent Outdoor Pace by Incline</h3>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Incline</th>
+              <th>Primary</th>
+              <th>Metric</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody id="tm-incline-table-body"></tbody>
+        </table>
+      </div>
+
+      <details class="details-note">
+        <summary>How the treadmill conversion works</summary>
+        <p>
+          Uses the ACSM running metabolic equation (<code>VO₂ = 3.5 + 0.2&middot;v + 0.9&middot;v&middot;G</code>, where <code>v</code> is speed in m/min and <code>G</code> is fractional grade) to match oxygen cost between inclined treadmill running and flat outdoor running. When air resistance is enabled, outdoor aerodynamic drag is modeled proportionally to <code>v&sup2;</code> (calibrated to Jones &amp; Doust, 1996, where ~1% treadmill incline offsets still-air drag at moderate running speeds). Calibrated for running paces (~5+ mph / faster than 12:00/mi).
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script src="/assets/js/running-tools.js"></script>
