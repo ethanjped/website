@@ -1,2 +1,4 @@
 - name: home
   link: /
+- name: tools
+  link: /tools/

@@ -21,14 +21,12 @@
 title: Ethan Pedersen's Website
 email: eped360@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
+  Ethan Pedersen's personal website for my resume and miscellaneous projects and tools.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://ethanpedersen.com" # the base hostname & protocol for your site, e.g. http://example.com
-year: 2025
+year: 2026
 
-# socials 
+# socials
 twitter_username: pedersen_ethan
 github_username:  ethanjped
 
