@@ -1,6 +1,61 @@
+:root {
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f5;
+  --color-surface-subtle: #f8f8f8;
+  --color-hover: #eaeaea;
+  --color-text: #222222;
+  --color-text-secondary: #333333;
+  --color-text-muted: #555555;
+  --color-text-subtle: #666666;
+  --color-border: #dddddd;
+  --color-border-card: #e0e0e0;
+  --color-border-input: #cccccc;
+  --color-border-subtle: #eeeeee;
+  --color-accent: #1f6f3f;
+  --color-accent-text: #164e2c;
+  --color-accent-label: #4f6b5a;
+  --color-accent-surface: #f7faf8;
+  --color-accent-border: #d5e6dc;
+  --color-accent-row: #eff7f2;
+  --color-current: green;
+  --color-mode-active-bg: #222222;
+  --color-mode-active-text: #ffffff;
+  --color-link: #1a5fb4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #121413;
+    --color-surface: #1a1d1b;
+    --color-surface-muted: #242826;
+    --color-surface-subtle: #1f2321;
+    --color-hover: #2d322f;
+    --color-text: #e6eae7;
+    --color-text-secondary: #cdd4cf;
+    --color-text-muted: #a3ada7;
+    --color-text-subtle: #8f9a93;
+    --color-border: #2e3431;
+    --color-border-card: #2c322f;
+    --color-border-input: #3c4440;
+    --color-border-subtle: #262b28;
+    --color-accent: #27854d;
+    --color-accent-text: #7cd49c;
+    --color-accent-label: #8ab89b;
+    --color-accent-surface: #18231c;
+    --color-accent-border: #2b4535;
+    --color-accent-row: #1b2b22;
+    --color-current: #5ec483;
+    --color-mode-active-bg: #e6eae7;
+    --color-mode-active-text: #121413;
+    --color-link: #74c69d;
+  }
+}
+
 html {
   box-sizing: border-box;
   background-color: var(--color-background);
+  color: var(--color-text);
   height: 100%;
 }
 
@@ -38,7 +93,7 @@ body {
 }
 
 .current {
-  color: green;
+  color: var(--color-current);
 }
 
 body {
@@ -49,6 +104,17 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-link);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
 }
 
 header {
@@ -66,7 +132,7 @@ nav {
 nav a {
   margin: 0 15px;
   text-decoration: none;
-  color: #333;
+  color: var(--color-text-secondary);
 }
 
 nav a:hover {
@@ -150,7 +216,7 @@ footer {
 }
 
 .tools-intro {
-  color: #555;
+  color: var(--color-text-muted);
   margin-bottom: 1.25rem;
   font-size: 0.95rem;
 }
@@ -159,32 +225,32 @@ footer {
   display: flex;
   gap: 8px;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: 0.75rem;
   flex-wrap: wrap;
 }
 
 .tool-tab {
   appearance: none;
-  background: #f5f5f5;
-  border: 1px solid #d8d8d8;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 10px 16px;
   font-size: 0.95rem;
   font-family: inherit;
-  color: #333;
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   min-height: 44px;
 }
 
 .tool-tab:hover {
-  background: #eaeaea;
+  background: var(--color-hover);
 }
 
 .tool-tab.active {
-  background: #1f6f3f;
-  border-color: #1f6f3f;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #fff;
   font-weight: 600;
 }
@@ -198,11 +264,11 @@ footer {
 }
 
 .tool-card {
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--color-border-card);
   border-radius: 8px;
   padding: 1.25rem;
   margin-bottom: 1.25rem;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .tool-card h2,
@@ -210,12 +276,12 @@ footer {
   margin-top: 0;
   margin-bottom: 0.75rem;
   font-size: 1.15rem;
-  color: #222;
+  color: var(--color-text);
 }
 
 .mode-switch {
   display: inline-flex;
-  border: 1px solid #d0d0d0;
+  border: 1px solid var(--color-border-input);
   border-radius: 6px;
   overflow: hidden;
   margin-bottom: 1rem;
@@ -224,23 +290,23 @@ footer {
 
 .mode-btn {
   appearance: none;
-  background: #f8f8f8;
+  background: var(--color-surface-subtle);
   border: none;
   padding: 8px 14px;
   font-size: 0.9rem;
   font-family: inherit;
-  color: #333;
+  color: var(--color-text-secondary);
   cursor: pointer;
   min-height: 40px;
 }
 
 .mode-btn + .mode-btn {
-  border-left: 1px solid #d0d0d0;
+  border-left: 1px solid var(--color-border-input);
 }
 
 .mode-btn.active {
-  background: #222;
-  color: #fff;
+  background: var(--color-mode-active-bg);
+  color: var(--color-mode-active-text);
   font-weight: 600;
 }
 
@@ -269,12 +335,12 @@ footer {
 .field-group label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #444;
+  color: var(--color-text-secondary);
 }
 
 .field-hint {
   font-size: 0.78rem;
-  color: #666;
+  color: var(--color-text-subtle);
 }
 
 .compound-input {
@@ -291,10 +357,10 @@ footer {
   padding: 10px 8px;
   font-size: 1rem;
   font-family: inherit;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border-input);
   border-radius: 6px;
-  background: #fff;
-  color: #222;
+  background: var(--color-surface);
+  color: var(--color-text);
   min-height: 44px;
 }
 
@@ -315,12 +381,12 @@ footer {
 
 .compound-input span.unit-sep {
   font-weight: 600;
-  color: #555;
+  color: var(--color-text-muted);
 }
 
 .compound-input span.unit-label {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--color-text-subtle);
 }
 
 .quick-btns {
@@ -332,24 +398,24 @@ footer {
 
 .quick-btn {
   appearance: none;
-  background: #f3f3f3;
-  border: 1px solid #d5d5d5;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   padding: 6px 10px;
   font-size: 0.82rem;
   font-family: inherit;
-  color: #333;
+  color: var(--color-text-secondary);
   cursor: pointer;
   min-height: 34px;
 }
 
 .quick-btn:hover {
-  background: #e7e7e7;
+  background: var(--color-hover);
 }
 
 .quick-btn.active {
-  background: #1f6f3f;
-  border-color: #1f6f3f;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #fff;
 }
 
@@ -359,7 +425,7 @@ footer {
   gap: 10px;
   margin-top: 1rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .checkbox-row input[type="checkbox"] {
@@ -367,12 +433,12 @@ footer {
   height: 20px;
   margin-top: 2px;
   flex-shrink: 0;
-  accent-color: #1f6f3f;
+  accent-color: var(--color-accent);
 }
 
 .checkbox-row label {
   font-size: 0.9rem;
-  color: #333;
+  color: var(--color-text-secondary);
   cursor: pointer;
 }
 
@@ -384,8 +450,8 @@ footer {
 }
 
 .stat-box {
-  background: #f7faf8;
-  border: 1px solid #d5e6dc;
+  background: var(--color-accent-surface);
+  border: 1px solid var(--color-accent-border);
   border-radius: 6px;
   padding: 12px;
 }
@@ -394,19 +460,19 @@ footer {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #4f6b5a;
+  color: var(--color-accent-label);
   margin-bottom: 4px;
 }
 
 .stat-value {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #164e2c;
+  color: var(--color-accent-text);
 }
 
 .stat-sub {
   font-size: 0.82rem;
-  color: #555;
+  color: var(--color-text-muted);
   margin-top: 2px;
 }
 
@@ -425,19 +491,19 @@ footer {
 .results-table td {
   text-align: left;
   padding: 10px 8px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .results-table th {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #555;
-  border-bottom: 2px solid #ddd;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-border);
 }
 
 .results-table tr.is-selected {
-  background: #eff7f2;
+  background: var(--color-accent-row);
   font-weight: 600;
 }
 
@@ -457,31 +523,40 @@ footer {
   width: 90px;
   padding: 8px;
   font-size: 0.95rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border-input);
   border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
   min-height: 40px;
 }
 
 .custom-distance-row select {
   padding: 8px;
   font-size: 0.95rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--color-border-input);
   border-radius: 6px;
   min-height: 40px;
-  background: #fff;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .details-note {
   margin-top: 1rem;
   font-size: 0.88rem;
-  color: #555;
+  color: var(--color-text-muted);
 }
 
 .details-note summary {
   cursor: pointer;
   font-weight: 600;
-  color: #333;
+  color: var(--color-text-secondary);
   padding: 4px 0;
+}
+
+.details-note code {
+  background: var(--color-surface-muted);
+  padding: 1px 4px;
+  border-radius: 3px;
 }
 
 .details-note p {
